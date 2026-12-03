@@ -156,6 +156,15 @@ void tambahBarang(){
 }
 
 // ----- HAPUS BARANG ----
+bool sedangDipinjam(string kodeCari) {
+    for (int i = 0; i < jumlahTransaksi; i++) {
+        if (daftarTransaksi[i].kodeBarang == kodeCari) { 
+            return true; 
+        }
+    }
+    return false;
+}
+
 void hapusbarang(){
     judul("HAPUS BARANG");
 
@@ -182,7 +191,13 @@ void hapusbarang(){
         return;
     }
 
-    // 2. Tampilkan detail barang & minta konfirmasi
+    if (sedangDipinjam(kode)) {
+        cout << "\n[!] GAGAL: Barang \"" << daftarBarang[indeks].nama 
+             << "\" (" << kode << ") tidak dapat dihapus karena masih tercatat di transaksi/peminjaman!\n";
+        return;
+    }
+
+    // Tampilkan detail barang & minta konfirmasi
     cout << "\nData Barang Ditemukan:\n";
     cout << "Kode       : " << daftarBarang[indeks].kode << endl;
     cout << "Nama       : " << daftarBarang[indeks].nama << endl;
@@ -193,12 +208,12 @@ void hapusbarang(){
     getline(cin >> ws, konfirmasi);
 
     if (konfirmasi == "y" || konfirmasi == "Y") {
-        // 3. Geser elemen dari kanan ke kiri untuk menimpa data yang dihapus
+        // Geser elemen dari kanan ke kiri untuk menimpa data yang dihapus
         for (int i = indeks; i < jumlahBarang - 1; i++) {
             daftarBarang[i] = daftarBarang[i + 1];
         }
 
-        // 4. Kurangi jumlah barang
+        // Kurangi jumlah barang
         jumlahBarang--;
 
         simpanData();
