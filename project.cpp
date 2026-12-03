@@ -168,6 +168,18 @@ bool sedangDipinjam(string kodeCari) {
 void hapusbarang(){
     judul("HAPUS BARANG");
 
+    garisTabelBarang();
+    cout << "| Kode    | Nama Barang | Stok     |\n";
+    garisTabelBarang();
+    for (int i = 0; i < jumlahBarang; i++) {
+        const Barang& b = daftarBarang[i];
+        cout << "| " << left << setw(7) << potong(b.kode, 7)
+             << " | " << setw(11) << potong(b.nama, 11)
+             << " | " << setw(8) << b.stokTotal
+             << " |\n";
+    }
+    garisTabelBarang();
+
     if(jumlahBarang == 0){
         cout << "Belum ada barang yang ditambahkan.\n";
         return;
