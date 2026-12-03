@@ -1,2 +1,0 @@
-TRX-1|HX|Arif|00000|0|Kembali
-TRX-2|BC|sss|111|2|Dipinjam
